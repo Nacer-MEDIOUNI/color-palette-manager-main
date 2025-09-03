@@ -1,0 +1,10 @@
+{
+  "name": "Color Palette Manager",
+  "id": "color-palette-manager",
+  "api": "1.0.0",
+  "main": "code.js",
+  "ui": "ui.html",
+  "capabilities": [],
+  "enableProposedApi": false,
+  "editorType": ["figma"]
+}

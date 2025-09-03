@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        margin: 0;
+        padding: 16px;
+        font-size: 12px;
+        background: #f8f9fa;
+      }
+
+      .header {
+        background: linear-gradient(135deg, #6366f1, #8b5cf6);
+        color: white;
+        padding: 20px;
+        border-radius: 12px;
+        text-align: center;
+        margin: -16px -16px 20px -16px;
+      }
+
+      .header h1 {
+        margin: 0 0 8px 0;
+        font-size: 16px;
+        font-weight: 700;
+      }
+
+      .header p {
+        margin: 0;
+        opacity: 0.9;
+        font-size: 11px;
+      }
+
+      .section {
+        background: white;
+        border-radius: 8px;
+        padding: 16px;
+        margin-bottom: 16px;
+        border: 1px solid #e5e7eb;
+      }
+
+      .section-title {
+        font-weight: 600;
+        font-size: 13px;
+        margin: 0 0 12px 0;
+        color: #374151;
+      }
+
+      .tip {
+        background: #fef3c7;
+        border: 1px solid #f59e0b;
+        border-radius: 6px;
+        padding: 12px;
+        font-size: 11px;
+        color: #92400e;
+        margin-bottom: 16px;
+      }
+
+      .examples {
+        margin-top: 8px;
+        font-family: monospace;
+        font-size: 10px;
+        color: #7c2d12;
+      }
+
+      label {
+        display: block;
+        font-weight: 500;
+        font-size: 11px;
+        color: #374151;
+        margin-bottom: 6px;
+      }
+
+      input {
+        width: 100%;
+        padding: 8px 10px;
+        border: 1px solid #d1d5db;
+        border-radius: 6px;
+        font-size: 12px;
+        background: white;
+        box-sizing: border-box;
+      }
+
+      input:focus {
+        outline: none;
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+      }
+
+      button {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 6px;
+        font-size: 12px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: all 0.2s;
+      }
+
+      .primary {
+        background: #6366f1;
+        color: white;
+      }
+
+      .primary:hover:not(:disabled) {
+        background: #5b21b6;
+        transform: translateY(-1px);
+      }
+
+      .primary:disabled {
+        background: #9ca3af;
+        cursor: not-allowed;
+        transform: none;
+      }
+
+      .secondary {
+        background: #f3f4f6;
+        color: #374151;
+        border: 1px solid #d1d5db;
+      }
+
+      .secondary:hover {
+        background: #e5e7eb;
+      }
+
+      .success {
+        background: #10b981;
+        color: white;
+      }
+
+      .success:hover:not(:disabled) {
+        background: #059669;
+        transform: translateY(-1px);
+      }
+
+      .message {
+        padding: 10px 12px;
+        border-radius: 6px;
+        font-size: 11px;
+        margin: 12px 0;
+      }
+
+      .message.success {
+        background: #d1fae5;
+        color: #065f46;
+        border: 1px solid #a7f3d0;
+      }
+
+      .message.error {
+        background: #fee2e2;
+        color: #991b1b;
+        border: 1px solid #fecaca;
+      }
+
+      .stats {
+        display: flex;
+        gap: 12px;
+        margin-top: 12px;
+      }
+
+      .stat {
+        flex: 1;
+        text-align: center;
+        padding: 12px;
+        background: #f3f4f6;
+        border-radius: 6px;
+      }
+
+      .stat-number {
+        font-size: 20px;
+        font-weight: 700;
+        color: #6366f1;
+      }
+
+      .stat-label {
+        font-size: 10px;
+        color: #6b7280;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-top: 4px;
+      }
+
+      .divider {
+        height: 1px;
+        background: #e5e7eb;
+        margin: 20px 0;
+      }
+
+      .step {
+        transition: opacity 0.3s;
+      }
+
+      .step.active {
+        opacity: 1;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="header">
+      <h1>🎨 Color Palette Manager</h1>
+      <p>Create variables from colors, then generate styles</p>
+    </div>
+
+    <!-- STEP 1: CREATE VARIABLES -->
+    <div class="section step active" id="step1">
+      <div class="section-title">1. Create Variables from Colors</div>
+
+      <div class="tip">
+        <strong>1 - Name your objects correctly:</strong><br />
+        <div class="examples">
+          Examples: <br />
+          - "Light/primary/primary-500"<br />
+          - "Dark/primary/primary-500"
+        </div>
+        <br />
+        <strong
+          >2 - Select your desired objects to create variables from.</strong
+        ><br />
+        <br />
+        <strong>3 - Name the Colors Collection and then press Enter :).</strong
+        ><br />
+      </div>
+
+      <label>Collection Name (Optional)</label>
+      <input
+        type="text"
+        id="collectionName"
+        placeholder="Leave empty to auto-detect from object names"
+      />
+
+      <button class="primary" id="createVariablesBtn" style="margin-top: 16px">
+        🚀 Create Variables
+      </button>
+
+      <div id="variablesResult" style="display: none">
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-number" id="createdCount">0</div>
+            <div class="stat-label">Created</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number" id="skippedCount">0</div>
+            <div class="stat-label">Skipped</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="divider"></div>
+
+    <!-- STEP 2: CREATE STYLES -->
+    <div class="section step active" id="step2">
+      <div class="section-title">2. Generate Styles from Variables</div>
+
+      <div class="tip">
+        <strong>Styles are auto-generated from the variables.</strong><br />
+      </div>
+
+      <button class="success" id="createStylesBtn">
+        ✨ Generate All Styles
+      </button>
+
+      <div id="stylesResult" style="display: none">
+        <div class="stats">
+          <div class="stat">
+            <div class="stat-number" id="stylesCreatedCount">0</div>
+            <div class="stat-label">Created</div>
+          </div>
+          <div class="stat">
+            <div class="stat-number" id="stylesSkippedCount">0</div>
+            <div class="stat-label">Skipped</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div id="message" style="display: none"></div>
+
+    <script>
+      function showMessage(text, type) {
+        const messageDiv = document.getElementById("message");
+        messageDiv.textContent = text;
+        messageDiv.className = `message ${type}`;
+        messageDiv.style.display = "block";
+
+        setTimeout(() => {
+          messageDiv.style.display = "none";
+        }, 4000);
+      }
+
+      function activateStep(stepNumber) {
+        // Steps are now always active - this function kept for potential future use
+      }
+
+      // Create Variables
+      document
+        .getElementById("createVariablesBtn")
+        .addEventListener("click", () => {
+          const btn = document.getElementById("createVariablesBtn");
+          const collectionName = document
+            .getElementById("collectionName")
+            .value.trim();
+
+          btn.disabled = true;
+          btn.textContent = "🚀 Creating...";
+
+          parent.postMessage(
+            {
+              pluginMessage: {
+                type: "create-variables",
+                collectionName: collectionName || null,
+              },
+            },
+            "*"
+          );
+        });
+
+      // Create Styles
+      document
+        .getElementById("createStylesBtn")
+        .addEventListener("click", () => {
+          const btn = document.getElementById("createStylesBtn");
+
+          btn.disabled = true;
+          btn.textContent = "✨ Generating...";
+
+          parent.postMessage(
+            {
+              pluginMessage: {
+                type: "create-styles",
+              },
+            },
+            "*"
+          );
+        });
+
+      // Handle messages
+      window.onmessage = (event) => {
+        const msg = event.data.pluginMessage;
+
+        if (msg.type === "variables-created") {
+          document.getElementById("createdCount").textContent =
+            msg.createdCount;
+          document.getElementById("skippedCount").textContent =
+            msg.skippedCount;
+          document.getElementById("variablesResult").style.display = "block";
+
+          showMessage(`✅ Created ${msg.createdCount} variables!`, "success");
+
+          // Reset button
+          const btn = document.getElementById("createVariablesBtn");
+          btn.disabled = false;
+          btn.textContent = "🚀 Create Variables";
+        }
+
+        if (msg.type === "styles-created") {
+          document.getElementById("stylesCreatedCount").textContent =
+            msg.createdCount;
+          document.getElementById("stylesSkippedCount").textContent =
+            msg.skippedCount;
+          document.getElementById("stylesResult").style.display = "block";
+
+          showMessage(
+            `🎉 Generated ${msg.createdCount} styles! Complete!`,
+            "success"
+          );
+
+          // Reset button
+          const btn = document.getElementById("createStylesBtn");
+          btn.disabled = false;
+          btn.textContent = "✨ Generate All Styles";
+        }
+
+        if (msg.type === "error") {
+          showMessage(msg.message, "error");
+
+          // Reset buttons
+          document.getElementById("createVariablesBtn").disabled = false;
+          document.getElementById("createVariablesBtn").textContent =
+            "🚀 Create Variables";
+          document.getElementById("createStylesBtn").disabled = false;
+          document.getElementById("createStylesBtn").textContent =
+            "✨ Generate All Styles";
+        }
+      };
+    </script>
+  </body>
+</html>
