@@ -3,296 +3,990 @@
   <head>
     <meta charset="utf-8" />
     <style>
-      body {
-        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
-        margin: 0;
-        padding: 16px;
-        font-size: 12px;
-        background: #f8f9fa;
-      }
-
-      .header {
-        background: linear-gradient(135deg, #6366f1, #8b5cf6);
-        color: white;
-        padding: 20px;
-        border-radius: 12px;
-        text-align: center;
-        margin: -16px -16px 20px -16px;
-      }
-
-      .header h1 {
-        margin: 0 0 8px 0;
-        font-size: 16px;
-        font-weight: 700;
-      }
-
-      .header p {
-        margin: 0;
-        opacity: 0.9;
-        font-size: 11px;
-      }
-
-      .section {
-        background: white;
-        border-radius: 8px;
-        padding: 16px;
-        margin-bottom: 16px;
-        border: 1px solid #e5e7eb;
-      }
-
-      .section-title {
-        font-weight: 600;
-        font-size: 13px;
-        margin: 0 0 12px 0;
-        color: #374151;
-      }
-
-      .tip {
-        background: #fef3c7;
-        border: 1px solid #f59e0b;
-        border-radius: 6px;
-        padding: 12px;
-        font-size: 11px;
-        color: #92400e;
-        margin-bottom: 16px;
-      }
-
-      .examples {
-        margin-top: 8px;
-        font-family: monospace;
-        font-size: 10px;
-        color: #7c2d12;
-      }
-
-      label {
-        display: block;
-        font-weight: 500;
-        font-size: 11px;
-        color: #374151;
-        margin-bottom: 6px;
-      }
-
-      input {
-        width: 100%;
-        padding: 8px 10px;
-        border: 1px solid #d1d5db;
-        border-radius: 6px;
-        font-size: 12px;
-        background: white;
+      * {
         box-sizing: border-box;
       }
 
-      input:focus {
-        outline: none;
-        border-color: #6366f1;
-        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+      body {
+        font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+        margin: 0;
+        padding: 0;
+        background: #f8f9fa;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
       }
 
-      button {
+      .app-container {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        max-width: 100%;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      .header {
+        background: white;
+        color: #2d3748;
+        padding: 24px 32px;
+        border-bottom: 1px solid #e2e8f0;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+      }
+
+      .header-content {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .header-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .logo {
+        width: 48px;
+        height: 48px;
+        flex-shrink: 0;
+      }
+
+      .header-text h1 {
+        margin: 0 0 4px 0;
+        font-size: 24px;
+        font-weight: 700;
+        color: #2d3748;
+      }
+
+      .header-text p {
+        margin: 0;
+        opacity: 0.7;
+        font-size: 14px;
+        color: #718096;
+      }
+
+      .header-stats {
+        padding-left: 10px;
+        display: flex;
         width: 100%;
-        padding: 12px;
-        border: none;
-        border-radius: 6px;
+        gap: 24px;
+      }
+
+      .header-stat {
+        text-align: right;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .header-stat-number {
+        font-size: 20px;
+        font-weight: 700;
+        color: #4299e1;
+        margin: 0;
+      }
+
+      .header-stat-label {
         font-size: 12px;
+        color: #718096;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin: 2px 0 0 0;
+      }
+
+      .main-content {
+        flex: 1;
+        padding: 32px;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 24px;
+      }
+
+      .card {
+        background: white;
+        border-radius: 12px;
+        border: 1px solid #e2e8f0;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+      }
+
+      .card.completed {
+        border-color: #48bb78;
+        box-shadow: 0 2px 8px rgba(72, 187, 120, 0.15);
+      }
+
+      .card-header {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        padding: 24px 32px;
+        border-bottom: 1px solid #e2e8f0;
+      }
+
+      .card-content {
+        padding: 24px 32px 32px 32px;
+      }
+
+      .card-number {
+        width: 40px;
+        height: 40px;
+        background: #4299e1;
+        color: white;
+        border-radius: 8px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 18px;
+        flex-shrink: 0;
+      }
+
+      .card.completed .card-number {
+        background: #48bb78;
+      }
+
+      .card-title {
+        font-size: 20px;
+        font-weight: 700;
+        color: #2d3748;
+        margin: 0;
+        flex: 1;
+      }
+
+      .card-status {
+        font-size: 12px;
+        color: #718096;
+        font-weight: 500;
+      }
+
+      .card.completed .card-status {
+        color: #276749;
+      }
+
+      .optional-tag {
+        background: #edf2f7;
+        color: #4a5568;
+        font-size: 12px;
+        padding: 4px 8px;
+        border-radius: 4px;
+        font-weight: 500;
+      }
+
+      .instruction-card {
+        background: #f7fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 8px;
+        padding: 20px;
+        margin-bottom: 24px;
+      }
+
+      .instruction-title {
+        font-weight: 700;
+        color: #2d3748;
+        margin: 0 0 16px 0;
+        font-size: 16px;
+      }
+
+      .instruction-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+      }
+
+      .instruction-list li {
+        margin-bottom: 12px;
+        padding-left: 20px;
+        position: relative;
+        color: #4a5568;
+        font-size: 14px;
+        line-height: 1.5;
+      }
+
+      .instruction-list li::before {
+        content: "•";
+        position: absolute;
+        left: 0;
+        color: #4299e1;
+        font-weight: 700;
+      }
+
+      .selection-status {
+        background: #fff5f5;
+        border: 1px solid #fed7d7;
+        border-radius: 8px;
+        padding: 16px;
+        margin-bottom: 24px;
+      }
+
+      .selection-status.has-selection {
+        background: #f0fff4;
+        border-color: #9ae6b4;
+      }
+
+      .selection-status-title {
+        font-weight: 600;
+        margin: 0 0 8px 0;
+        font-size: 14px;
+      }
+
+      .selection-status.has-selection .selection-status-title {
+        color: #276749;
+      }
+
+      .selection-status:not(.has-selection) .selection-status-title {
+        color: #c53030;
+      }
+
+      .selection-list {
+        list-style: none;
+        padding: 0;
+        margin: 0;
+        max-height: 120px;
+        overflow-y: auto;
+      }
+
+      .selection-item {
+        padding: 8px 12px;
+        background: white;
+        border: 1px solid #e2e8f0;
+        border-radius: 6px;
+        margin-bottom: 8px;
+        font-size: 13px;
+        color: #4a5568;
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .selection-item:last-child {
+        margin-bottom: 0;
+      }
+
+      .color-preview {
+        width: 16px;
+        height: 16px;
+        border-radius: 4px;
+        border: 1px solid #e2e8f0;
+        flex-shrink: 0;
+      }
+
+      .no-selection-text {
+        color: #e53e3e;
+        font-size: 14px;
+        margin: 0;
+      }
+
+      .form-group {
+        margin-bottom: 24px;
+      }
+
+      .form-label {
+        display: block;
+        font-weight: 600;
+        font-size: 14px;
+        color: #2d3748;
+        margin-bottom: 8px;
+      }
+
+      .form-input {
+        width: 100%;
+        padding: 12px 16px;
+        border: 2px solid #e2e8f0;
+        border-radius: 8px;
+        font-size: 14px;
+        background: white;
+        transition: all 0.3s ease;
+      }
+
+      .form-input:focus {
+        outline: none;
+        border-color: #4299e1;
+        box-shadow: 0 0 0 3px rgba(66, 153, 225, 0.1);
+      }
+
+      .form-input::placeholder {
+        color: #a0aec0;
+      }
+
+      .form-row {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+      }
+
+      .btn {
+        width: 100%;
+        padding: 16px 24px;
+        border: none;
+        border-radius: 8px;
+        font-size: 16px;
         font-weight: 600;
         cursor: pointer;
-        transition: all 0.2s;
+        transition: all 0.3s ease;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 8px;
+        text-transform: none;
       }
 
-      .primary {
-        background: #6366f1;
+      .btn-primary {
+        background: #4299e1;
         color: white;
       }
 
-      .primary:hover:not(:disabled) {
-        background: #5b21b6;
+      .btn-primary:hover:not(:disabled) {
+        background: #3182ce;
         transform: translateY(-1px);
       }
 
-      .primary:disabled {
-        background: #9ca3af;
+      .btn-success {
+        background: #48bb78;
+        color: white;
+      }
+
+      .btn-success:hover:not(:disabled) {
+        background: #38a169;
+        transform: translateY(-1px);
+      }
+
+      .btn-purple {
+        background: #9f7aea;
+        color: white;
+      }
+
+      .btn-purple:hover:not(:disabled) {
+        background: #805ad5;
+        transform: translateY(-1px);
+      }
+
+      .btn:disabled {
+        background: #e2e8f0;
+        color: #a0aec0;
         cursor: not-allowed;
         transform: none;
       }
 
-      .secondary {
-        background: #f3f4f6;
-        color: #374151;
-        border: 1px solid #d1d5db;
+      .results-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-top: 24px;
       }
 
-      .secondary:hover {
-        background: #e5e7eb;
+      .result-stat {
+        background: #f7fafc;
+        border-radius: 8px;
+        padding: 16px;
+        text-align: center;
+        border: 1px solid #e2e8f0;
       }
 
-      .success {
-        background: #10b981;
+      .result-number {
+        font-size: 28px;
+        font-weight: 700;
+        color: #4299e1;
+        margin: 0 0 4px 0;
+      }
+
+      .result-label {
+        font-size: 12px;
+        color: #718096;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin: 0;
+      }
+
+      .palette-result {
+        background: #f7fafc;
+        border-radius: 8px;
+        padding: 16px;
+        margin-top: 16px;
+        border: 1px solid #e2e8f0;
+      }
+
+      .palette-result-title {
+        font-weight: 600;
+        color: #2d3748;
+        margin: 0 0 12px 0;
+        font-size: 14px;
+      }
+
+      .palette-preview {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(30px, 1fr));
+        gap: 4px;
+        margin-top: 8px;
+      }
+
+      .palette-color {
+        width: 100%;
+        height: 24px;
+        border-radius: 4px;
+        border: 1px solid #e2e8f0;
+        position: relative;
+        font-size: 10px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
         color: white;
-      }
-
-      .success:hover:not(:disabled) {
-        background: #059669;
-        transform: translateY(-1px);
+        text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+        font-weight: 600;
       }
 
       .message {
-        padding: 10px 12px;
-        border-radius: 6px;
-        font-size: 11px;
-        margin: 12px 0;
+        padding: 16px 20px;
+        border-radius: 8px;
+        font-size: 14px;
+        margin: 16px 0;
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-weight: 500;
       }
 
       .message.success {
-        background: #d1fae5;
-        color: #065f46;
-        border: 1px solid #a7f3d0;
+        background: #f0fff4;
+        color: #276749;
+        border: 1px solid #9ae6b4;
       }
 
       .message.error {
-        background: #fee2e2;
-        color: #991b1b;
-        border: 1px solid #fecaca;
+        background: #fff5f5;
+        color: #c53030;
+        border: 1px solid #fed7d7;
       }
 
-      .stats {
-        display: flex;
-        gap: 12px;
-        margin-top: 12px;
+      .loading-spinner {
+        width: 20px;
+        height: 20px;
+        border: 2px solid transparent;
+        border-top: 2px solid currentColor;
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
       }
 
-      .stat {
-        flex: 1;
-        text-align: center;
-        padding: 12px;
-        background: #f3f4f6;
-        border-radius: 6px;
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
       }
 
-      .stat-number {
-        font-size: 20px;
-        font-weight: 700;
-        color: #6366f1;
-      }
+      /* Responsive adjustments */
+      @media (max-width: 768px) {
+        .main-content {
+          padding: 20px;
+          gap: 20px;
+        }
 
-      .stat-label {
-        font-size: 10px;
-        color: #6b7280;
-        text-transform: uppercase;
-        letter-spacing: 0.5px;
-        margin-top: 4px;
-      }
+        .header {
+          padding: 16px 20px;
+        }
 
-      .divider {
-        height: 1px;
-        background: #e5e7eb;
-        margin: 20px 0;
-      }
+        .header-content {
+          flex-direction: column;
+          gap: 12px;
+          align-items: flex-start;
+        }
 
-      .step {
-        transition: opacity 0.3s;
-      }
+        .header-stats {
+          margin-top: 12px;
+          gap: 24px;
+        }
 
-      .step.active {
-        opacity: 1;
+        .card-content {
+          padding: 20px 24px 24px 24px;
+        }
+
+        .card-header {
+          padding: 20px 24px;
+        }
+
+        .form-row {
+          grid-template-columns: 1fr;
+        }
       }
     </style>
   </head>
   <body>
-    <div class="header">
-      <h1>🎨 Color Palette Manager</h1>
-      <p>Create variables from colors, then generate styles</p>
-    </div>
+    <div class="app-container">
+      <header class="header">
+        <div class="header-content">
+          <div class="header-left">
+            <svg
+              class="logo"
+              viewBox="0 0 100 100"
+              xmlns="http://www.w3.org/2000/svg"
+            >
+              <!-- Color wheel logo -->
+              <g transform="translate(50,50)">
+                <!-- Red -->
+                <path
+                  d="M 0,-40 A 40,40 0 0,1 28.28,-28.28 L 20,20 A 28.28,28.28 0 0,0 0,-28.28 Z"
+                  fill="#ff6b6b"
+                />
+                <!-- Orange -->
+                <path
+                  d="M 28.28,-28.28 A 40,40 0 0,1 40,0 L 28.28,0 A 28.28,28.28 0 0,0 20,-20 Z"
+                  fill="#ffa726"
+                />
+                <!-- Yellow -->
+                <path
+                  d="M 40,0 A 40,40 0 0,1 28.28,28.28 L 20,20 A 28.28,28.28 0 0,0 28.28,0 Z"
+                  fill="#ffeb3b"
+                />
+                <!-- Light Green -->
+                <path
+                  d="M 28.28,28.28 A 40,40 0 0,1 0,40 L 0,28.28 A 28.28,28.28 0 0,0 20,20 Z"
+                  fill="#8bc34a"
+                />
+                <!-- Green -->
+                <path
+                  d="M 0,40 A 40,40 0 0,1 -28.28,28.28 L -20,20 A 28.28,28.28 0 0,0 0,28.28 Z"
+                  fill="#4caf50"
+                />
+                <!-- Teal -->
+                <path
+                  d="M -28.28,28.28 A 40,40 0 0,1 -40,0 L -28.28,0 A 28.28,28.28 0 0,0 -20,20 Z"
+                  fill="#26a69a"
+                />
+                <!-- Blue -->
+                <path
+                  d="M -40,0 A 40,40 0 0,1 -28.28,-28.28 L -20,-20 A 28.28,28.28 0 0,0 -28.28,0 Z"
+                  fill="#42a5f5"
+                />
+                <!-- Purple -->
+                <path
+                  d="M -28.28,-28.28 A 40,40 0 0,1 0,-40 L 0,-28.28 A 28.28,28.28 0 0,0 -20,-20 Z"
+                  fill="#ab47bc"
+                />
 
-    <!-- STEP 1: CREATE VARIABLES -->
-    <div class="section step active" id="step1">
-      <div class="section-title">1. Create Variables from Colors</div>
-
-      <div class="tip">
-        <strong>1 - Name your objects correctly:</strong><br />
-        <div class="examples">
-          Examples: <br />
-          - "Light/primary/primary-500"<br />
-          - "Dark/primary/primary-500"
+                <!-- Inner lighter ring -->
+                <circle
+                  cx="0"
+                  cy="0"
+                  r="20"
+                  fill="#f8f9fa"
+                  stroke="#e2e8f0"
+                  stroke-width="1"
+                />
+              </g>
+            </svg>
+            <div class="header-text">
+              <h1>Color System Builder</h1>
+              <p>
+                Create professional color palettes, variables, and styles for
+                your design system
+              </p>
+            </div>
+          </div>
+          <div class="header-stats">
+            <div class="header-stat">
+              <div class="header-stat-number" id="totalVariables">0</div>
+              <div class="header-stat-label">Variables</div>
+            </div>
+            <div class="header-stat">
+              <div class="header-stat-number" id="totalStyles">0</div>
+              <div class="header-stat-label">Styles</div>
+            </div>
+          </div>
         </div>
-        <br />
-        <strong
-          >2 - Select your desired objects to create variables from.</strong
-        ><br />
-        <br />
-        <strong>3 - Name the Colors Collection and then press Enter :).</strong
-        ><br />
-      </div>
+      </header>
 
-      <label>Collection Name (Optional)</label>
-      <input
-        type="text"
-        id="collectionName"
-        placeholder="Leave empty to auto-detect from object names"
-      />
-
-      <button class="primary" id="createVariablesBtn" style="margin-top: 16px">
-        🚀 Create Variables
-      </button>
-
-      <div id="variablesResult" style="display: none">
-        <div class="stats">
-          <div class="stat">
-            <div class="stat-number" id="createdCount">0</div>
-            <div class="stat-label">Created</div>
+      <main class="main-content">
+        <!-- Step 0: Generate Color Scale -->
+        <div class="card" id="step0">
+          <div class="card-header">
+            <div class="card-number">0</div>
+            <h2 class="card-title">Generate Color Scale</h2>
+            <span class="optional-tag">Optional</span>
+            <span class="card-status" id="step0Status"></span>
           </div>
-          <div class="stat">
-            <div class="stat-number" id="skippedCount">0</div>
-            <div class="stat-label">Skipped</div>
+          <div class="card-content">
+            <div class="instruction-card">
+              <h3 class="instruction-title">Smart Color Scale Generation</h3>
+              <ul class="instruction-list">
+                <li>
+                  Choose any color object as your starting point - the plugin
+                  will intelligently create lighter and darker variations
+                </li>
+                <li>
+                  Give your color a meaningful name like "brand", "accent", or
+                  "success" for better organization
+                </li>
+                <li>
+                  Add a theme mode like "Light" or "Dark" to create
+                  mode-specific palettes
+                </li>
+                <li>
+                  Generates 11 perfectly balanced shades from very light (50) to
+                  very dark (950)
+                </li>
+                <li>
+                  Your original color becomes shade 500 - the perfect middle
+                  ground for most use cases
+                </li>
+              </ul>
+            </div>
+
+            <div id="selectionStatusPalette" class="selection-status">
+              <div class="selection-status-title">Choose your base colors</div>
+              <p class="no-selection-text">
+                Select any color objects to use as starting points for your
+                scales
+              </p>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="baseColorName">
+                  Color Name *
+                </label>
+                <input
+                  type="text"
+                  id="baseColorName"
+                  class="form-input"
+                  placeholder="brand, accent, success..."
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="paletteModeName">
+                  Theme Mode *
+                </label>
+                <input
+                  type="text"
+                  id="paletteModeName"
+                  class="form-input"
+                  placeholder="Light, Dark, Mobile..."
+                  required
+                />
+              </div>
+            </div>
+
+            <button class="btn btn-purple" id="generatePaletteBtn" disabled>
+              Generate Color Scale
+            </button>
+
+            <div id="paletteResult" style="display: none"></div>
           </div>
         </div>
-      </div>
-    </div>
 
-    <div class="divider"></div>
-
-    <!-- STEP 2: CREATE STYLES -->
-    <div class="section step active" id="step2">
-      <div class="section-title">2. Generate Styles from Variables</div>
-
-      <div class="tip">
-        <strong>Styles are auto-generated from the variables.</strong><br />
-      </div>
-
-      <button class="success" id="createStylesBtn">
-        ✨ Generate All Styles
-      </button>
-
-      <div id="stylesResult" style="display: none">
-        <div class="stats">
-          <div class="stat">
-            <div class="stat-number" id="stylesCreatedCount">0</div>
-            <div class="stat-label">Created</div>
+        <!-- Step 1: Build Variables -->
+        <div class="card" id="step1">
+          <div class="card-header">
+            <div class="card-number">1</div>
+            <h2 class="card-title">Build Variables</h2>
+            <span class="card-status" id="step1Status"
+              >Ready when you have colors</span
+            >
           </div>
-          <div class="stat">
-            <div class="stat-number" id="stylesSkippedCount">0</div>
-            <div class="stat-label">Skipped</div>
+          <div class="card-content">
+            <div class="instruction-card">
+              <h3 class="instruction-title">Creating Your Design System</h3>
+              <ul class="instruction-list">
+                <li>
+                  Objects with "/" in their names get organized automatically -
+                  try "Brand/Primary" or "UI/Background"
+                </li>
+                <li>
+                  Start names with "Light/" or "Dark/" to create theme-aware
+                  variables that adapt to different modes
+                </li>
+                <li>
+                  Select all your color objects at once - the plugin will sort
+                  them into the right collections
+                </li>
+                <li>
+                  Name your collection something memorable like "Design System"
+                  or "Brand Colors"
+                </li>
+                <li>
+                  Already have variables? Don't worry - existing ones won't be
+                  overwritten
+                </li>
+              </ul>
+            </div>
+
+            <div id="selectionStatus1" class="selection-status">
+              <div class="selection-status-title">
+                Ready to organize your colors
+              </div>
+              <p class="no-selection-text">
+                Select color objects from your canvas to convert into variables
+              </p>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="collectionName">
+                Collection Name *
+              </label>
+              <input
+                type="text"
+                id="collectionName"
+                class="form-input"
+                placeholder="Design System, Brand Colors, UI Kit..."
+                required
+              />
+            </div>
+
+            <button class="btn btn-primary" id="createVariablesBtn" disabled>
+              Create Variables
+            </button>
+
+            <div id="variablesResult" style="display: none">
+              <div class="results-grid">
+                <div class="result-stat">
+                  <div class="result-number" id="createdCount">0</div>
+                  <div class="result-label">Created</div>
+                </div>
+                <div class="result-stat">
+                  <div class="result-number" id="skippedCount">0</div>
+                  <div class="result-label">Skipped</div>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
-      </div>
-    </div>
 
-    <div id="message" style="display: none"></div>
+        <!-- Step 2: Export Styles -->
+        <div class="card" id="step2">
+          <div class="card-header">
+            <div class="card-number">2</div>
+            <h2 class="card-title">Export Styles</h2>
+            <span class="card-status" id="step2Status"
+              >Ready when you have variables</span
+            >
+          </div>
+          <div class="card-content">
+            <div class="instruction-card">
+              <h3 class="instruction-title">One-Click Style Library</h3>
+              <ul class="instruction-list">
+                <li>
+                  Instantly convert all your variables into ready-to-use color
+                  styles
+                </li>
+                <li>
+                  Each theme mode creates its own style variant - perfect for
+                  light and dark themes
+                </li>
+                <li>
+                  Styles are named clearly and organized to match your variable
+                  structure
+                </li>
+                <li>
+                  Skip duplicates automatically - only new styles get created
+                </li>
+                <li>
+                  Once generated, your team can apply these colors consistently
+                  across all designs
+                </li>
+              </ul>
+            </div>
+
+            <button class="btn btn-success" id="createStylesBtn" disabled>
+              Generate Style Library
+            </button>
+
+            <div id="stylesResult" style="display: none">
+              <div class="results-grid">
+                <div class="result-stat">
+                  <div class="result-number" id="stylesCreatedCount">0</div>
+                  <div class="result-label">Created</div>
+                </div>
+                <div class="result-stat">
+                  <div class="result-number" id="stylesSkippedCount">0</div>
+                  <div class="result-label">Skipped</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </main>
+
+      <div id="message" style="display: none"></div>
+    </div>
 
     <script>
+      let currentSelection = [];
+      let hasVariables = false;
+
+      function updateStepStatus() {
+        const step0Status = document.getElementById("step0Status");
+        const step1Status = document.getElementById("step1Status");
+        const step2Status = document.getElementById("step2Status");
+        const step0Card = document.getElementById("step0");
+        const step1Card = document.getElementById("step1");
+        const step2Card = document.getElementById("step2");
+
+        // Step 0 status
+        const paletteResult = document.getElementById("paletteResult");
+        if (paletteResult.style.display !== "none") {
+          step0Status.textContent = "Color scales generated";
+          step0Card.classList.add("completed");
+        }
+
+        // Step 1 status
+        if (hasVariables) {
+          step1Status.textContent = "Variables created";
+          step1Card.classList.add("completed");
+        }
+
+        // Step 2 status
+        const stylesResult = document.getElementById("stylesResult");
+        if (stylesResult && stylesResult.style.display !== "none") {
+          step2Status.textContent = "Styles exported";
+          step2Card.classList.add("completed");
+        }
+      }
+
       function showMessage(text, type) {
         const messageDiv = document.getElementById("message");
-        messageDiv.textContent = text;
+        messageDiv.innerHTML = `<span>${
+          type === "success" ? "✓" : "✗"
+        }</span><span>${text}</span>`;
         messageDiv.className = `message ${type}`;
-        messageDiv.style.display = "block";
+        messageDiv.style.display = "flex";
 
         setTimeout(() => {
           messageDiv.style.display = "none";
-        }, 4000);
+        }, 5000);
       }
 
-      function activateStep(stepNumber) {
-        // Steps are now always active - this function kept for potential future use
+      function updateSelectionStatus(selection) {
+        currentSelection = selection;
+        const status1 = document.getElementById("selectionStatus1");
+        const statusPalette = document.getElementById("selectionStatusPalette");
+        const createBtn = document.getElementById("createVariablesBtn");
+        const paletteBtn = document.getElementById("generatePaletteBtn");
+
+        if (selection.length === 0) {
+          // Variables section
+          status1.className = "selection-status";
+          status1.innerHTML = `
+            <div class="selection-status-title">Ready to organize your colors</div>
+            <p class="no-selection-text">Select color objects from your canvas to convert into variables</p>
+          `;
+          createBtn.disabled = true;
+
+          // Palette section
+          statusPalette.className = "selection-status";
+          statusPalette.innerHTML = `
+            <div class="selection-status-title">Choose your base colors</div>
+            <p class="no-selection-text">Select any color objects to use as starting points for your scales</p>
+          `;
+          paletteBtn.disabled = true;
+        } else {
+          // Variables section
+          status1.className = "selection-status has-selection";
+          status1.innerHTML = `
+            <div class="selection-status-title">${selection.length} object${
+            selection.length !== 1 ? "s" : ""
+          } selected</div>
+            <ul class="selection-list">
+              ${selection
+                .map(
+                  (item) => `
+                <li class="selection-item">
+                  ${
+                    item.color
+                      ? `<div class="color-preview" style="background-color: ${item.color}"></div>`
+                      : ""
+                  }
+                  <span>${item.name}</span>
+                </li>
+              `
+                )
+                .join("")}
+            </ul>
+          `;
+          createBtn.disabled = false;
+
+          // Palette section
+          statusPalette.className = "selection-status has-selection";
+          statusPalette.innerHTML = `
+            <div class="selection-status-title">${selection.length} base color${
+            selection.length !== 1 ? "s" : ""
+          } selected</div>
+            <ul class="selection-list">
+              ${selection
+                .map(
+                  (item) => `
+                <li class="selection-item">
+                  ${
+                    item.color
+                      ? `<div class="color-preview" style="background-color: ${item.color}"></div>`
+                      : ""
+                  }
+                  <span>${item.name}</span>
+                </li>
+              `
+                )
+                .join("")}
+            </ul>
+          `;
+          paletteBtn.disabled = false;
+        }
       }
+
+      function updateStylesButton() {
+        const stylesBtn = document.getElementById("createStylesBtn");
+        stylesBtn.disabled = !hasVariables;
+      }
+
+      function updateHeaderStats() {
+        parent.postMessage(
+          {
+            pluginMessage: { type: "get-stats" },
+          },
+          "*"
+        );
+      }
+
+      // Generate Palette
+      document
+        .getElementById("generatePaletteBtn")
+        .addEventListener("click", () => {
+          const btn = document.getElementById("generatePaletteBtn");
+          const baseColorName = document
+            .getElementById("baseColorName")
+            .value.trim();
+          const modeName = document
+            .getElementById("paletteModeName")
+            .value.trim();
+
+          if (!baseColorName) {
+            showMessage("Please give your color a name first!", "error");
+            return;
+          }
+
+          if (!modeName) {
+            showMessage(
+              "Please specify a theme mode (Light, Dark, etc.)",
+              "error"
+            );
+            return;
+          }
+
+          btn.disabled = true;
+          btn.innerHTML =
+            '<div class="loading-spinner"></div><span>Creating your color scale...</span>';
+
+          parent.postMessage(
+            {
+              pluginMessage: {
+                type: "generate-palette",
+                baseColorName: baseColorName,
+                modeName: modeName,
+              },
+            },
+            "*"
+          );
+        });
 
       // Create Variables
       document
@@ -304,7 +998,8 @@
             .value.trim();
 
           btn.disabled = true;
-          btn.textContent = "🚀 Creating...";
+          btn.innerHTML =
+            '<div class="loading-spinner"></div><span>Building variables...</span>';
 
           parent.postMessage(
             {
@@ -324,21 +1019,80 @@
           const btn = document.getElementById("createStylesBtn");
 
           btn.disabled = true;
-          btn.textContent = "✨ Generating...";
+          btn.innerHTML =
+            '<div class="loading-spinner"></div><span>Creating style library...</span>';
 
           parent.postMessage(
             {
-              pluginMessage: {
-                type: "create-styles",
-              },
+              pluginMessage: { type: "create-styles" },
             },
             "*"
           );
         });
 
-      // Handle messages
+      // Handle messages from plugin
       window.onmessage = (event) => {
         const msg = event.data.pluginMessage;
+
+        if (msg.type === "selection-changed") {
+          updateSelectionStatus(msg.selection);
+        }
+
+        if (msg.type === "stats-updated") {
+          document.getElementById("totalVariables").textContent = msg.variables;
+          document.getElementById("totalStyles").textContent = msg.styles;
+          hasVariables = msg.variables > 0;
+          updateStylesButton();
+        }
+
+        if (msg.type === "palette-generated") {
+          const resultDiv = document.getElementById("paletteResult");
+          resultDiv.innerHTML = "";
+
+          msg.results.forEach((result, index) => {
+            const paletteDiv = document.createElement("div");
+            paletteDiv.className = "palette-result";
+
+            paletteDiv.innerHTML = `
+              <div class="palette-result-title">
+                Generated from "${result.baseNodeName}" (${
+              result.createdCount
+            } colors)
+              </div>
+              <div class="palette-preview">
+                ${result.palette
+                  .map(
+                    (color) => `
+                  <div class="palette-color" style="background-color: ${color.hex}" title="${color.name}">
+                    ${color.shade}
+                  </div>
+                `
+                  )
+                  .join("")}
+              </div>
+            `;
+
+            resultDiv.appendChild(paletteDiv);
+          });
+
+          resultDiv.style.display = "block";
+
+          const totalCreated = msg.results.reduce(
+            (sum, result) => sum + result.createdCount,
+            0
+          );
+          showMessage(
+            `Created ${totalCreated} perfectly balanced colors in ${msg.results.length} scale(s)!`,
+            "success"
+          );
+
+          // Reset button
+          const btn = document.getElementById("generatePaletteBtn");
+          btn.disabled = currentSelection.length === 0;
+          btn.innerHTML = "Generate Color Scale";
+
+          updateStepStatus();
+        }
 
         if (msg.type === "variables-created") {
           document.getElementById("createdCount").textContent =
@@ -346,13 +1100,23 @@
           document.getElementById("skippedCount").textContent =
             msg.skippedCount;
           document.getElementById("variablesResult").style.display = "block";
+          document.getElementById("totalVariables").textContent =
+            msg.totalVariables || msg.createdCount;
 
-          showMessage(`✅ Created ${msg.createdCount} variables!`, "success");
+          hasVariables = true;
+          updateStylesButton();
+
+          showMessage(
+            `Successfully organized ${msg.createdCount} colors into your design system!`,
+            "success"
+          );
 
           // Reset button
           const btn = document.getElementById("createVariablesBtn");
-          btn.disabled = false;
-          btn.textContent = "🚀 Create Variables";
+          btn.disabled = currentSelection.length === 0;
+          btn.innerHTML = "Create Variables";
+
+          updateStepStatus();
         }
 
         if (msg.type === "styles-created") {
@@ -361,30 +1125,50 @@
           document.getElementById("stylesSkippedCount").textContent =
             msg.skippedCount;
           document.getElementById("stylesResult").style.display = "block";
+          document.getElementById("totalStyles").textContent =
+            msg.totalStyles || msg.createdCount;
 
           showMessage(
-            `🎉 Generated ${msg.createdCount} styles! Complete!`,
+            `Your style library is ready! Created ${msg.createdCount} styles for consistent design.`,
             "success"
           );
 
           // Reset button
           const btn = document.getElementById("createStylesBtn");
-          btn.disabled = false;
-          btn.textContent = "✨ Generate All Styles";
+          btn.disabled = !hasVariables;
+          btn.innerHTML = "Generate Style Library";
+
+          updateStepStatus();
         }
 
         if (msg.type === "error") {
           showMessage(msg.message, "error");
 
           // Reset buttons
-          document.getElementById("createVariablesBtn").disabled = false;
-          document.getElementById("createVariablesBtn").textContent =
-            "🚀 Create Variables";
-          document.getElementById("createStylesBtn").disabled = false;
-          document.getElementById("createStylesBtn").textContent =
-            "✨ Generate All Styles";
+          const paletteBtn = document.getElementById("generatePaletteBtn");
+          paletteBtn.disabled = currentSelection.length === 0;
+          paletteBtn.innerHTML = "Generate Color Scale";
+
+          const variablesBtn = document.getElementById("createVariablesBtn");
+          variablesBtn.disabled = currentSelection.length === 0;
+          variablesBtn.innerHTML = "Create Variables";
+
+          const stylesBtn = document.getElementById("createStylesBtn");
+          stylesBtn.disabled = !hasVariables;
+          stylesBtn.innerHTML = "Generate Style Library";
         }
       };
+
+      // Request initial selection and stats
+      parent.postMessage(
+        {
+          pluginMessage: { type: "get-selection" },
+        },
+        "*"
+      );
+
+      updateHeaderStats();
+      updateStepStatus();
     </script>
   </body>
 </html>
