@@ -27,11 +27,11 @@ function sendSelectionToUI() {
   });
 }
 
-function sendStatsToUI() {
-  const variables = figma.variables
-    .getLocalVariables()
-    .filter((v) => v.resolvedType === "COLOR");
-  const styles = figma.getLocalPaintStyles();
+async function sendStatsToUI() {
+  const variables = (await figma.variables.getLocalVariablesAsync()).filter(
+    (v) => v.resolvedType === "COLOR"
+  );
+  const styles = await figma.getLocalPaintStylesAsync();
 
   figma.ui.postMessage({
     type: "stats-updated",
@@ -166,8 +166,8 @@ function hslToRgb(h, s, l) {
   return { r, g, b };
 }
 
-function createPaletteObjects(palette, baseNodeId) {
-  const baseNode = figma.getNodeById(baseNodeId);
+async function createPaletteObjects(palette, baseNodeId) {
+  const baseNode = await figma.getNodeByIdAsync(baseNodeId);
   if (!baseNode) return [];
 
   const createdNodes = [];
@@ -291,7 +291,7 @@ function parseVariableName(objectName) {
   };
 }
 
-figma.ui.onmessage = function (msg) {
+figma.ui.onmessage = async function (msg) {
   if (msg.type === "get-selection") {
     sendSelectionToUI();
     return;
@@ -339,7 +339,7 @@ figma.ui.onmessage = function (msg) {
             baseColorName,
             modeName
           );
-          const createdNodes = createPaletteObjects(palette, node.id);
+          const createdNodes = await createPaletteObjects(palette, node.id);
 
           results.push({
             baseNodeName: node.name,
@@ -446,7 +446,8 @@ figma.ui.onmessage = function (msg) {
 
           // Find or create collection
           const existingCollections =
-            figma.variables.getLocalVariableCollections();
+            await figma.variables.getLocalVariableCollectionsAsync();
+
           let collection = null;
 
           for (let j = 0; j < existingCollections.length; j++) {
@@ -533,7 +534,8 @@ figma.ui.onmessage = function (msg) {
               const variableData = collectionData.variables[variableName];
 
               // Check if variable already exists
-              const existingVariables = figma.variables.getLocalVariables();
+              const existingVariables =
+                await figma.variables.getLocalVariablesAsync();
               let existingVariable = null;
 
               for (let v = 0; v < existingVariables.length; v++) {
@@ -574,9 +576,9 @@ figma.ui.onmessage = function (msg) {
       }
 
       // Get total variables count
-      const totalVariables = figma.variables
-        .getLocalVariables()
-        .filter((v) => v.resolvedType === "COLOR").length;
+      const totalVariables = (
+        await figma.variables.getLocalVariablesAsync()
+      ).filter((v) => v.resolvedType === "COLOR").length;
 
       figma.ui.postMessage({
         type: "variables-created",
@@ -601,7 +603,7 @@ figma.ui.onmessage = function (msg) {
 
   if (msg.type === "create-styles") {
     try {
-      const allVariables = figma.variables.getLocalVariables();
+      const allVariables = await figma.variables.getLocalVariablesAsync();
       const colorVariables = allVariables.filter(
         (v) => v.resolvedType === "COLOR"
       );
@@ -621,7 +623,7 @@ figma.ui.onmessage = function (msg) {
 
         let collection = null;
         try {
-          collection = figma.variables.getVariableCollectionById(
+          collection = await figma.variables.getVariableCollectionByIdAsync(
             variable.variableCollectionId
           );
         } catch (e) {
@@ -661,7 +663,7 @@ figma.ui.onmessage = function (msg) {
           }
 
           // Check if style already exists
-          const existingStyles = figma.getLocalPaintStyles();
+          const existingStyles = await figma.getLocalPaintStylesAsync();
           let styleExists = false;
           for (let m = 0; m < existingStyles.length; m++) {
             if (existingStyles[m].name === styleName) {
@@ -703,7 +705,7 @@ figma.ui.onmessage = function (msg) {
       }
 
       // Get total styles count
-      const totalStyles = figma.getLocalPaintStyles().length;
+      const totalStyles = (await figma.getLocalPaintStylesAsync()).length;
 
       figma.ui.postMessage({
         type: "styles-created",
